@@ -8,7 +8,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -27,6 +27,12 @@ jobs:
 
       - name: Get dependencies
         run: flutter pub get
+
+      - name: Preparer Android
+        run: |
+          rm -rf android
+          flutter create --platforms=android --project-name chatverse .
+          sed -i 's|<application|<uses-permission android:name="android.permission.INTERNET"/><application|' android/app/src/main/AndroidManifest.xml
 
       - name: Build APK
         run: flutter build apk --release
